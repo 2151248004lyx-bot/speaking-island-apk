@@ -1,0 +1,39 @@
+# Dependencies and generated output
+/node_modules/
+/.next/
+/out/
+/dist/
+/coverage/
+*.tsbuildinfo
+npm-debug.log*
+
+# Secrets: only the empty example belongs in Git
+.env*
+!.env.example
+.dev.vars*
+*.pem
+*.key
+
+# Local tooling, recordings, archives and OS files
+/.openai/
+/.wrangler/
+/.sites-runtime/
+/.codex/
+/.agents/
+/evidence/
+/recordings/
+*.zip
+.DS_Store
+
+# Android 打包
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/app/src/main/assets/www/
+/dist-android/
+*.apk
+*.aab
+*.jks
+*.keystore
+/_api_hold/
