@@ -3,12 +3,12 @@ plugins {
 }
 
 // 签名信息来自环境变量（GitHub Actions secrets）；缺失时退回 debug 签名，保证本地也能构建。
-val storePath: String? = System.getenv("KEYSTORE_FILE")
-val storePassword: String? = System.getenv("KEYSTORE_PASSWORD")
-val keyAlias: String? = System.getenv("KEY_ALIAS")
-val keyPassword: String? = System.getenv("KEY_PASSWORD")
-val hasReleaseKey = storePath != null && storePassword != null && keyAlias != null &&
-    keyPassword != null && file(storePath).exists()
+val envStorePath: String? = System.getenv("KEYSTORE_FILE")
+val envStorePassword: String? = System.getenv("KEYSTORE_PASSWORD")
+val envKeyAlias: String? = System.getenv("KEY_ALIAS")
+val envKeyPassword: String? = System.getenv("KEY_PASSWORD")
+val hasReleaseKey = envStorePath != null && envStorePassword != null && envKeyAlias != null &&
+    envKeyPassword != null && file(envStorePath).exists()
 
 android {
     namespace = "com.speakingisland.app"
@@ -26,10 +26,10 @@ android {
     signingConfigs {
         if (hasReleaseKey) {
             create("release") {
-                storeFile = file(storePath!!)
-                this.storePassword = storePassword
-                this.keyAlias = keyAlias
-                this.keyPassword = keyPassword
+                storeFile = file(envStorePath!!)
+                storePassword = envStorePassword
+                keyAlias = envKeyAlias
+                keyPassword = envKeyPassword
             }
         }
     }
