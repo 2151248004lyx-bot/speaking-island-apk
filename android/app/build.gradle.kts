@@ -51,6 +51,11 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
+    // 默认 ignoreAssetsPattern 里的 "<dir>_*" 会把 Next.js 的 _next/ 整块丢掉（白屏），必须去掉
+    androidResources {
+        ignoreAssetsPattern = "!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~"
+    }
+
     // 静态站点目录（CI 或本地脚本把 out/ 拷进来）
     sourceSets["main"].assets.srcDir("src/main/assets")
 }

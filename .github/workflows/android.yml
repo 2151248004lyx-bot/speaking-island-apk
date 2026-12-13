@@ -64,6 +64,10 @@ jobs:
           mkdir -p dist
           cp android/app/build/outputs/apk/release/app-release.apk "dist/开口小岛-0.1.0-离线版.apk"
           ls -lh dist
+          echo "==> 校验 _next 静态资源是否进包"
+          unzip -l "dist/开口小岛-0.1.0-离线版.apk" | grep -q "assets/www/_next/static/chunks/" \
+            || { echo "缺少 _next 资源，页面会白屏"; exit 1; }
+          unzip -l "dist/开口小岛-0.1.0-离线版.apk" | grep -c "assets/www/"
 
       - uses: actions/upload-artifact@v4
         with:
